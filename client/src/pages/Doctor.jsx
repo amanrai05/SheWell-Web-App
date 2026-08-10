@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { Button } from "../components/ui/button";
@@ -106,24 +106,6 @@ export default function Doctor() {
       setSpecialties(uniqueSpecialties);
     }
   }, [doctors]);
-
-  const findDoctors = async () => {
-    setLoading(true);
-    try {
-      const { data } = await axios.post(
-        (process.env.REACT_APP_BACKEND_URL || "http://localhost:3001") + "/api/shewell/match-doctors",
-        { symptoms: initialSymptoms }
-      );
-      setDoctors(data.doctors);
-      setFilteredDoctors(data.doctors);
-      console.log("Doctors found:", data.doctors);
-    } catch (error) {
-      toast.error("Failed to find doctors");
-      console.error("Search error:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const bookAppointment = async () => {
     if (!selectedDoctor || !selectedSlot) {
