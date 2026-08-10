@@ -98,7 +98,9 @@ exports.login = async (req, res) => {
             // create cookie and send response:
             const options = {
                 expires : new Date(Date.now() + 3*24*60*60*1000),
-                httpOnly: true
+                httpOnly: true,
+                sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+                secure: process.env.NODE_ENV === 'production'
             }
             res.cookie('token', token, options).status(200).json({
                 success: true,
@@ -173,6 +175,9 @@ exports.signup = async (req, res) => {
 
 
 exports.logout = (req, res) => {
-    res.clearCookie("token");
+    res.clearCookie("token", {
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+        secure: process.env.NODE_ENV === 'production'
+    });
     res.status(200).json({ msg: "Logged out successfully" });
 };
