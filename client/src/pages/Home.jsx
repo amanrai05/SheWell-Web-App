@@ -355,12 +355,12 @@ export default function Home() {
           </div>
           <div className="womenbg flex justify-evenly text-white items-center">
             <div className="bg-pink-700 h-60 rounded-lg w-[40%] p-6 flex flex-col gap-2">
-              <img src={drop} className="h-14 w-14" />
+              <img src={drop} className="h-14 w-14" alt="Drop icon" />
               <h2 className="text-3xl font-semibold">{t("millionWomen")}</h2>
               <p>{t("womenIndia")}</p>
             </div>
             <div className="bg-pink-700 h-60 rounded-lg w-[40%] p-6 flex flex-col gap-2 ">
-              <img src={drop} className="h-14 w-14" />
+              <img src={drop} className="h-14 w-14" alt="Drop icon" />
               <h2 className="text-3xl font-semibold">{t("percentGirls")}</h2>
               <p>{t("girlsSchool")}</p>
             </div>

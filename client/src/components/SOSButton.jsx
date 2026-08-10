@@ -51,7 +51,7 @@ export default function SOSButton() {
       >
         {loading ? "Sending..." : "🚨 Send SOS Alert"}
       </button>
-      {/* {message && <p className="mt-4 text-gray-700">{message}</p>} */}
+      {message && <p className="mt-4 text-gray-700">{message}</p>}
     </div>
   );
 }

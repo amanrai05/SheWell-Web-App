@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from "react-router-dom";
-import { Shield, ChevronDown, Globe, User, LogOut, Bell, File } from "lucide-react";
+import { Shield, ChevronDown, User, LogOut, Bell, File } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import { setAuth, setUser } from "../redux/slices/loginSlice";
 import axios from "axios";

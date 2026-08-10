@@ -109,7 +109,7 @@ export default function PeriodTracker() {
 
       updateCycleInsights(mostRecentDays);
     }
-  }, [periodData, periodDays]);
+  }, [periodData, periodDays, updateCycleInsights]);
 
   const toggleSymptom = (symptom) => {
     if (symptoms.includes(symptom)) {

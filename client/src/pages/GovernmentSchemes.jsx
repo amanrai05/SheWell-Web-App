@@ -1,6 +1,6 @@
 import React, { useState, createContext, useContext, useEffect } from 'react';
 import axios from 'axios';
-import { ArrowRight, ChevronDown, ChevronUp, Filter, RefreshCw, Share2, Download, ExternalLink, Info, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, Filter, RefreshCw, Share2, Download, ExternalLink, ShieldCheck } from 'lucide-react';
 import { Search } from 'lucide-react';
 
 // Create SchemeData Context
@@ -216,7 +216,7 @@ const UserDetailsForm = () => {
     specialNeeds: ''
   };
 
-  const { userDetails, setUserDetails, fetchSchemes, loading } = useSchemeData();
+  const { setUserDetails, fetchSchemes, loading } = useSchemeData();
   const [formData, setFormData] = useState(initialFormState);
 
   const handleChange = (e) => {
@@ -642,40 +642,11 @@ const SchemeResults = ({ setShowForm }) => {
   );
 };
 
-// Hero Section Component (simplified)
-const HeroSection = () => {
-  return (
-    <div className="mb-12">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          Find Government Schemes <span className="text-pink-600">Just For You</span>
-        </h1>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Discover government schemes and programs that you're eligible for based on your profile. No more searching through complex websites.
-        </p>
-      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-white p-6 rounded-lg shadow-md text-center">
-          <p className="text-3xl font-bold text-pink-600">80+</p>
-          <p className="text-gray-600 mt-2">Active Schemes</p>
-        </div>
-        <div className="bg-white p-6 rounded-lg shadow-md text-center">
-          <p className="text-3xl font-bold text-pink-600">5+</p>
-          <p className="text-gray-600 mt-2">Categories</p>
-        </div>
-        <div className="bg-white p-6 rounded-lg shadow-md text-center">
-          <p className="text-3xl font-bold text-pink-600">100%</p>
-          <p className="text-gray-600 mt-2">Free Service</p>
-        </div>
-      </div>
-    </div>
-  );
-};
 
 // Main SchemesFinderPage Component
 const SchemesFinderPage = () => {
-  const { schemeResults, loading } = useSchemeData();
+  const { schemeResults } = useSchemeData();
   const [showForm, setShowForm] = useState(true);
 
   return (

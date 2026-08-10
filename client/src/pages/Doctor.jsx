@@ -42,12 +42,30 @@ export default function Doctor() {
     phone: ""
   });
 
+  const findDoctors = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { data } = await axios.post(
+        (process.env.REACT_APP_BACKEND_URL || "http://localhost:3001") + "/api/shewell/match-doctors",
+        { symptoms: initialSymptoms }
+      );
+      setDoctors(data.doctors);
+      setFilteredDoctors(data.doctors);
+      console.log("Doctors found:", data.doctors);
+    } catch (error) {
+      toast.error("Failed to find doctors");
+      console.error("Search error:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [initialSymptoms]);
+
   useEffect(() => {
     if (initialSymptoms.length > 0) findDoctors();
     
     // Fetch authenticated user details when component mounts
     fetchUserDetails();
-  }, []);
+  }, [findDoctors, initialSymptoms.length]);
 
   // Function to fetch authenticated user's details
   const fetchUserDetails = async () => {

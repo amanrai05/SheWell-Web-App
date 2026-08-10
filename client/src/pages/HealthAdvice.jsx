@@ -361,6 +361,7 @@ const healthArticles = {
 }
 
 export function HealthAdvice() {
+  // eslint-disable-next-line no-unused-vars
   const [activeCategory, setActiveCategory] = useState("general")
 
   return (
